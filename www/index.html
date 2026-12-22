@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하루치과</title>
+<meta name="description" content="충치 단계와 치료 방법을 그림으로 보고 진료를 예약하는 동네 치과, 하루치과입니다.">
+<meta name="theme-color" content="#f6ccc3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<div class="top">
+<header><div class="w"><a class="logo" href="#top">하루치과</a><nav aria-label="주요 메뉴"><a href="#time">진료 시간</a><a href="#cost">비용</a><a href="#news">소식</a><a href="#ask">예약</a></nav></div></header>
+<main id="top">
+
+<!-- 첫 화면: 충치 단계와 치료 설명은 app.js 의 STAGES 에서 고칩니다. -->
+<div class="stage">
+  <img src="tooth.jpg" alt="겉은 법랑질, 안쪽은 상아질과 신경으로 된 어금니의 단면">
+  <canvas id="cv" role="img" aria-label="끌어서 돌려볼 수 있는 어금니 단면 3D 모형"></canvas>
+  <svg id="lines" aria-hidden="true"></svg><div id="tags" aria-hidden="true"></div>
+  <div class="t"><h1>아프기 전에<br>편하게 들르세요</h1>
+    <div class="pick three" hidden>
+      <label for="deep">충치가 깊어지면 어떻게 될까요?</label>
+      <input type="range" id="deep" min="0" max="4" step="1" value="0">
+      <div class="say2" aria-live="polite"><h2 id="sn"></h2><p id="sd"></p><p id="sp"></p></div>
+      <button class="b" id="treat" type="button">치료하면</button>
+      <p class="small">이해를 돕는 그림입니다. 치료 방법은 검진 뒤에 정합니다.</p>
+    </div>
+    <a class="b go" href="#ask">진료 예약하기</a>
+  </div>
+</div>
+</main></div>
+
+<!-- 진료 시간: 아래 표와 app.js 의 HOURS 를 함께 고칩니다. -->
+<section class="time" id="time"><div class="w"><div><h2 id="now">진료 시간</h2><p>점심시간은 오후 1시부터 2시까지입니다. 토요일은 점심시간 없이 진료하고 공휴일은 쉽니다.</p></div>
+  <ul id="week"><li data-day="1"><b>월</b><span>9:30</span><span>18:30</span></li><li data-day="2"><b>화</b><span>9:30</span><span>20:30</span></li><li data-day="3"><b>수</b><span>9:30</span><span>18:30</span></li><li data-day="4"><b>목</b><span>9:30</span><span>20:30</span></li><li data-day="5"><b>금</b><span>9:30</span><span>18:30</span></li><li data-day="6"><b>토</b><span>9:30</span><span>14:00</span></li><li data-day="0"><b>일</b><span>쉽니다</span></li></ul>
+  <dl><div><dt>전화</dt><dd>000-000-0000</dd></div><div><dt>주소</dt><dd>예시시 하루로 20, 3층</dd></div><div><dt>주차</dt><dd>건물 지하, 두 시간 무료</dd></div></dl></div></section>
+
+<!-- 진료 비용: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="w" id="cost"><h2>비용을 먼저 알려드립니다</h2><div class="cost" id="ct">
+  <article><div><h3>검진과 예방</h3></div><ul><li><b>검진</b><span class="d">사진 촬영 포함</span><span class="p">건강보험 적용</span></li><li><b>스케일링</b><span class="d">만 19세부터 한 해에 한 번</span><span class="p">건강보험 적용</span></li><li><b>불소 바르기</b><span class="d">어린이, 한 번</span><span class="p">30,000원</span></li></ul></article>
+  <article><div><h3>충치</h3><img src="tooth-1.jpg" alt="" width="640" height="480" loading="lazy"></div><ul><li><b>레진 때우기</b><span class="d">이 하나, 한 면</span><span class="p">100,000원</span></li><li><b>세라믹으로 때우기</b><span class="d">이 하나, 본을 떠서</span><span class="p">250,000원</span></li></ul></article>
+  <article><div><h3>신경치료와 씌우기</h3><img src="tooth-2.jpg" alt="" width="640" height="480" loading="lazy"></div><ul><li><b>신경치료</b><span class="d">이 하나</span><span class="p">건강보험 적용</span></li><li><b>지르코니아 씌우기</b><span class="d">이 하나</span><span class="p">500,000원</span></li></ul></article>
+  <article><div><h3>임플란트</h3><img src="tooth-3.jpg" alt="" width="640" height="480" loading="lazy"></div><ul><li><b>임플란트</b><span class="d">이 하나, 새 이까지</span><span class="p">1,200,000원</span></li><li><b>뼈이식</b><span class="d">필요할 때만</span><span class="p">300,000원</span></li></ul></article>
+</div></section>
+
+<section class="first"><div class="w"><h2>처음 오시면<br>이렇게 진행합니다</h2><ol><li><h3>사진을 찍고 살펴봅니다</h3><p>아픈 곳뿐 아니라 전체를 함께 봅니다.</p></li><li><h3>화면으로 설명합니다</h3><p>어디가 어떤 상태인지 찍은 사진을 보며 말씀드립니다.</p></li><li><h3>비용을 적어 드립니다</h3><p>지금 할 치료와 미뤄도 되는 치료를 나누어 적습니다.</p></li><li><h3>그날 정하지 않아도 됩니다</h3><p>집에서 생각해 보고 전화로 알려주셔도 됩니다.</p></li></ol></div></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>1월 1일은 쉽니다<span>12월 21일</span></summary><p>1월 2일은 평소처럼 오전 9시 30분부터 진료합니다.</p></details>
+  <details><summary>올해 스케일링은 12월 31일까지입니다<span>12월 14일</span></summary><p>건강보험 스케일링은 해마다 1월 1일에 새로 한 번이 생깁니다. 올해 받지 않으셨다면 12월 안에 예약해 주세요.</p></details>
+</div></div></section>
+
+<!-- 예약: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w">
+  <div><h2>언제가<br>편하세요?</h2><p>전화로 시간을 확인해 드리면 예약이 확정됩니다.</p><p>지금 많이 아프시면 기다리지 말고 전화해 주세요.<br><b class="tel">000-000-0000</b></p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">진료<select name="kind"><option>검진과 스케일링</option><option>충치 치료</option><option>신경치료</option><option>임플란트</option><option>어린이 진료</option><option>그 밖의 문의</option></select></label>
+      <!-- 증상과 병력은 따로 동의를 받아야 하는 건강 정보라 메일로 받지 않습니다. -->
+      <label class="wide">원하는 날짜와 시간<textarea name="message" placeholder="예: 1월 5일이나 6일 저녁 6시 이후. 증상은 적지 말고 전화로 말씀해 주세요." maxlength="3000" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>예약 확인을 위해 이름, 전화번호, 메일 주소(적은 경우), 진료 종류와 원하는 날짜를 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">예약 문의 보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>예약 문의를 받았습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>아직 예약이 확정된 것은 아닙니다. 전화로 시간을 확인해 드리면 확정됩니다.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+<footer><div class="w">하루치과. 홈페이지 예시를 위한 가상의 치과이며 비용도 예시입니다.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
